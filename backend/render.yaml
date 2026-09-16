@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: gaia-inference
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: MODEL_CACHE_DIR
+        value: /tmp/gaia_models
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+    healthCheckPath: /health
+    autoDeploy: true

@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "GAIA",
+    "slug": "gaia",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "gaia",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.darkmoor.gaia"
+    },
+    "android": {
+      "package": "com.darkmoor.gaia"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-local-authentication",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "GAIA needs your camera to diagnose crops."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "GAIA needs access to your photos to upload leaf images."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
